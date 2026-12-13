@@ -1,0 +1,19 @@
+site:
+  name: eulertools
+content:
+  include:
+    - src: ../LICENSE.md
+      as: LICENSE.md
+  nav:
+    - Home: README.md
+    - Installation: installation.md
+    - Usage:
+        - usage/index.md
+        - Commands: usage/commands.md
+        - Project structure: usage/structure.md
+    - About:
+        - License: LICENSE.md
+        - Changelog: CHANGELOG.md
+        - Code of Conduct: CODE_OF_CONDUCT.md
+repo:
+  url: https://github.com/spapanik/eulertools

@@ -6,13 +6,13 @@ The format is based on [Keep a Changelog], and this project adheres to [Semantic
 
 ## [Unreleased]
 
-## Added
-
-- Added python 3.10 support
-
 ### Fixed
 
 - Fixed unnecessary rewrites of results files
+- Use the problem name as the ID when its statement omits an explicit ID.
+- Handle empty YAML results files.
+- Preserve legacy `answers.txt` results when migrating to YAML, even if
+  `results.csv` is also present.
 
 ## [5.3.0] - 2024-11-01
 
