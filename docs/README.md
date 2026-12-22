@@ -38,7 +38,7 @@ please view the detailed [Documentation].
 [docs_badge]: https://github.com/spapanik/eulertools/actions/workflows/pages.yml/badge.svg
 [docs_url]: https://github.com/spapanik/eulertools/actions/workflows/pages.yml
 [licence_badge]: https://img.shields.io/pypi/l/eulertools
-[licence_url]: https://eulertools.readthedocs.io/en/stable/LICENSE/
+[licence_url]: https://spapanik.github.io/eulertools/LICENSE/
 [codecov_badge]: https://codecov.io/github/spapanik/eulertools/graph/badge.svg?token=Q20F84BW72
 [codecov_url]: https://codecov.io/github/spapanik/eulertools
 [pypi_badge]: https://img.shields.io/pypi/v/eulertools
@@ -49,8 +49,8 @@ please view the detailed [Documentation].
 [yam_url]: https://github.com/spapanik/yamk
 [ruff_badge]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/charliermarsh/ruff/main/assets/badge/v1.json
 [ruff_url]: https://github.com/charliermarsh/ruff
-[Documentation]: https://eulertools.readthedocs.io/en/stable/
-[Changelog]: https://eulertools.readthedocs.io/en/stable/CHANGELOG/
+[Documentation]: https://spapanik.github.io/eulertools/
+[Changelog]: https://spapanik.github.io/eulertools/CHANGELOG/
 [Project Euler]: https://projecteuler.net/
 [leetcode]: https://leetcode.com/
 [topcoder]: https://www.topcoder.com/
