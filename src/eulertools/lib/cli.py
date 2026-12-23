@@ -1,11 +1,50 @@
 import sys
 from argparse import ArgumentParser, Namespace
+from dataclasses import dataclass
+from typing import Literal, Self
 
 from eulertools.__version__ import __version__
 from eulertools.lib.constants import UpdateMode
-from eulertools.lib.utils import filter_languages, filter_problems
+from eulertools.lib.utils import Language, Problem, filter_languages, filter_problems
 
 sys.tracebacklimit = 0
+
+
+@dataclass(frozen=True, slots=True)
+class CliArgs:
+    subcommand: Literal["generate", "run", "time", "test", "compare", "statement"]
+    verbosity: int
+    languages: list[Language]
+    problems: list[Problem]
+    times: int
+    update: bool
+    append: bool
+    update_mode: UpdateMode
+    show_hints: bool
+    extra: list[str]
+
+    @classmethod
+    def from_args(cls, args: Namespace, extra: list[str], /) -> Self:
+        parsed_problems = set(args.problems)
+        parsed_languages = set(getattr(args, "languages", []))
+        problems = filter_problems(parsed_problems, parsed_languages)
+        languages = (
+            filter_languages(parsed_languages) if hasattr(args, "languages") else []
+        )
+        update = getattr(args, "update", False)
+        append = getattr(args, "append", False)
+        return cls(
+            subcommand=args.subcommand,
+            verbosity=args.verbosity,
+            languages=languages,
+            problems=problems,
+            times=getattr(args, "times", 0),
+            update=update,
+            append=append,
+            update_mode=update_mode(update=update, append=append),
+            show_hints=getattr(args, "show_hints", False),
+            extra=extra[1:] if extra and extra[0] == "--" else extra,
+        )
 
 
 def runner_specific(parser: ArgumentParser, default_times: int) -> None:
@@ -35,7 +74,7 @@ def update_mode(*, update: bool, append: bool) -> UpdateMode:
     return UpdateMode.NONE
 
 
-def parse_args() -> Namespace:
+def parse_args() -> CliArgs:
     parser = ArgumentParser(
         prog="eulertools", description="Competitive programming CLI"
     )
@@ -91,18 +130,4 @@ def parse_args() -> Namespace:
     args, extra = parser.parse_known_args()
     if args.verbosity > 0:
         sys.tracebacklimit = 1000
-    if hasattr(args, "update") and hasattr(args, "append"):
-        args.update_mode = update_mode(update=args.update, append=args.append)
-    if hasattr(args, "languages"):
-        parsed_problems = set(args.problems)
-        parsed_languages = set(args.languages)
-        args.problems = filter_problems(parsed_problems, parsed_languages)
-        args.languages = filter_languages(parsed_languages)
-    elif hasattr(args, "problems"):  # pragma: no branch
-        parsed_problems = set(args.problems)
-        args.problems = filter_problems(parsed_problems, set())
-    if extra and extra[0] == "--":
-        extra = extra[1:]
-    args.extra = extra
-
-    return args
+    return CliArgs.from_args(args, extra)

@@ -2,7 +2,8 @@ from unittest import mock
 
 import pytest
 
-from eulertools.lib.cli import parse_args
+from eulertools.lib.cli import CliArgs, parse_args
+from eulertools.lib.constants import UpdateMode
 
 
 @pytest.mark.parametrize(
@@ -72,3 +73,23 @@ def test_eulertools_run_with_extra_args() -> None:
 def test_eulertools_unknown_subcommand() -> None:
     with pytest.raises(SystemExit, match="2"):
         parse_args()
+
+
+@mock.patch("eulertools.lib.cli.filter_languages")
+@mock.patch("eulertools.lib.cli.filter_problems")
+def test_cli_args_normalizes_values(
+    mock_problems: mock.MagicMock, mock_languages: mock.MagicMock
+) -> None:
+    with mock.patch(
+        "sys.argv",
+        ["euler", "run", "--update", "-l", "rust", "-p", "1", "--", "--case"],
+    ):
+        args = parse_args()
+
+    assert isinstance(args, CliArgs)
+    mock_problems.assert_called_once_with({"1"}, {"rust"})
+    mock_languages.assert_called_once_with({"rust"})
+    assert args.problems is mock_problems.return_value
+    assert args.languages is mock_languages.return_value
+    assert args.update_mode is UpdateMode.UPDATE
+    assert args.extra == ["--case"]
