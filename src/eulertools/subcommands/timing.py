@@ -53,7 +53,7 @@ class Time:
             if self.update_mode != UpdateMode.NONE:
                 self._prepare_summary(language, problem, summary)
         if self.update_mode != UpdateMode.NONE:
-            update_summary(summary)
+            update_summary(summary)  # ty: ignore[possibly-unresolved-reference]
         if not self.success:
             sys.exit(81)
 
@@ -106,7 +106,7 @@ class Time:
             if self.verbosity > 0:
                 padding = "    "
                 prefix = "⏱️ "
-                if old_timing:
+                if old_timing is not None:
                     SGROutput([padding, prefix, "Old timing: ", old_timing]).print()
                 SGROutput([padding, prefix, "New timing: ", new_timing]).print()
                 if old_timing is not None:
@@ -154,7 +154,7 @@ class Time:
             }:
                 continue
             if (
-                case_summary.timings.get(language)
+                case_summary.timings.get(language) is not None
                 and self.update_mode == UpdateMode.APPEND
             ):
                 continue
